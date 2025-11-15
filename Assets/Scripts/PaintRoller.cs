@@ -8,7 +8,7 @@ public class PaintRoller : MonoBehaviour
     // ¡CAMBIO! Esto ahora es un array para guardar todos nuestros "Tips"
     public Transform[] paintTips;
 
-    public Color paintColor = Color.green; // Color verde por defecto
+    public Color paintColor = Color.white; // Color verde por defecto
 
     // NOTA: Hacemos el tamaño del pincel más pequeño
     // para que la línea se vea más continua
@@ -20,6 +20,8 @@ public class PaintRoller : MonoBehaviour
     // --- Opcional: Para verificar si está agarrado ---
     // private HandGrabInteractable grabInteractable;
     // private bool isGrabbed = false;
+    [Header("Referencia visual (malla del rodillo)")]
+    public GameObject shape;  // arrastra aquí "DIPC Roller.Shape"
 
     void Start()
     {

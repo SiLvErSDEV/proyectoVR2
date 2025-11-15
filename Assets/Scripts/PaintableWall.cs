@@ -41,6 +41,25 @@ public class PaintableWall : MonoBehaviour
         }
     }
 
+    public void ResetCanvas()
+    {
+        // Crear un array del tamaño de todos los píxeles
+        Color[] clearColors = new Color[canvasTexture.width * canvasTexture.height];
+
+        // Rellenarlo con blanco
+        for (int i = 0; i < clearColors.Length; i++)
+            clearColors[i] = Color.white;
+
+        // Aplicarlo a la textura
+        canvasTexture.SetPixels(clearColors);
+        canvasTexture.Apply();
+
+        // Marcar actualización (solo si usas este flag)
+        textureNeedsUpdate = false;
+
+        Debug.Log("Lienzo reiniciado.");
+    }
+
     // Función pública que el rodillo llamará para pintar
     // (x, y) son las coordenadas de píxeles en la textura
     public void PaintAtPixel(int x, int y, Color paintColor, int brushSize)
